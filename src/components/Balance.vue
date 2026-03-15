@@ -1,0 +1,13 @@
+<script setup>
+const props = defineProps({
+  totalMoney: {
+    type: Number,
+    required: true,
+  },
+});
+</script>
+<template>
+  <h4>Your Balance</h4>
+  <h1 id="balance">${{ totalMoney }}</h1>
+</template>
+<style scoped></style>

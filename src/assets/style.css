@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
+
+:root {
+  /* Colors */
+  --color-white: #fefefe;
+  --color-black: #333;
+  --color-body-bg: #121212;
+  --color-border-bottom: #bbb;
+  --color-border-right: #7e7c7c;
+  --color-plus: #42d492;
+  --color-minus: #c0392b;
+  --color-btn: #9c88ff;
+  --color-btn-hover: #725dee;
+  --color-delete-btn: #e74c3c;
+
+  /* Spacing */
+  --spacing-5: 0.3125rem;
+  --spacing-10: 0.625rem;
+  --spacing-20: 1.25rem;
+  --spacing-30: 1.875rem;
+  --spacing-40: 2.5rem;
+
+  /* Radius */
+  --radius-std: 0.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-body-bg);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 30rem;
+  width: 100%;
+  margin: var(--spacing-30) auto;
+}
+
+h1 {
+  font-size: clamp(2.375rem, 2.1109rem + 1.1268vw, 3.125rem);
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 1.6479rem + 1.5023vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.375rem, 1.243rem + 0.5634vw, 1.75rem);
+  padding-bottom: var(--spacing-10);
+  margin: var(--spacing-40) 0 var(--spacing-10);
+}
+
+h4 {
+  font-size: clamp(1.25rem, 1.162rem + 0.3756vw, 1.5rem);
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.inc-exp-container {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  box-shadow: var(--box-shadow);
+  padding: var(--spacing-20);
+  display: flex;
+  justify-content: space-between;
+  margin-block: var(--spacing-20);
+  border-radius: var(--radius-std);
+}
+
+.inc-exp-container > div {
+  flex: 1;
+  text-align: center;
+}
+
+.inc-exp-container > div:first-of-type {
+  border-right: 1px solid var(--color-border-right);
+}
+
+.money {
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  margin: var(--spacing-5) 0;
+}
+
+.money.plus {
+  color: var(--color-plus);
+}
+
+.money.minus {
+  color: var(--color-minus);
+}
+
+label {
+  display: inline-block;
+  margin: var(--spacing-10) 0;
+  font-weight: 600;
+}
+
+label .details {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+input[type='text'] {
+  outline: none;
+  transition: border-color 0.1s ease-in-out;
+  border-radius: 2px;
+  display: block;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: var(--spacing-10);
+  width: 100%;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-std);
+}
+
+input[type='text']:focus {
+  border-bottom: 1px solid var(--color-btn);
+  caret-color: var(--color-btn);
+}
+
+.btn {
+  cursor: pointer;
+  background-color: var(--color-btn);
+  color: var(--color-white);
+  border: 0;
+  display: block;
+  font-size: 1rem;
+  margin: var(--spacing-20) 0 var(--spacing-30);
+  padding: var(--spacing-10);
+  width: 100%;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+  border-radius: var(--radius-std);
+}
+
+.btn:focus,
+.delete-btn:focus {
+  outline: 0;
+}
+
+.btn:hover {
+  background-color: var(--color-btn-hover);
+  box-shadow: var(--color-btn-hover) 0px 2px 10px;
+}
+
+.right-arrow {
+  transition: transform 0.3s ease-in-out;
+}
+
+.btn:hover .right-arrow {
+  transform: translateX(5px);
+}
+
+.list {
+  list-style-type: none;
+  padding: 0;
+  margin-block-end: var(--spacing-40);
+}
+
+.list li {
+  background-color: var(--color-black);
+  box-shadow: var(--box-shadow);
+  color: var(--color-white);
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: var(--spacing-10);
+  margin-block: var(--spacing-10);
+}
+
+.list li.plus {
+  border-right: 5px solid var(--color-plus);
+}
+
+.list li.minus {
+  border-right: 5px solid var(--color-minus);
+}
+
+.delete-btn {
+  cursor: pointer;
+  background-color: var(--color-delete-btn);
+  border: 0;
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 0.125rem var(--spacing-5);
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  transform: translate(-100%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+}
+
+.list li:hover .delete-btn {
+  opacity: 1;
+}
